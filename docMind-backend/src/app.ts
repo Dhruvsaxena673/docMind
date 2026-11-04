@@ -3,6 +3,7 @@ import cors from "cors";
 import cookieParser from "cookie-parser";
 import userRouter from "./routes/user.route.js"
 import { errorHandler } from "./middlewares/error.middleware.js";
+import documentRouter from "./routes/document.routes";
 
 const app = express();
 
@@ -21,6 +22,9 @@ app.use(cookieParser());
 app.use("/api/v1/users", userRouter);
 
 app.use(errorHandler);
+
+app.use("/api/v1/users", userRouter);
+app.use("/api/v1/documents", documentRouter);
 
 
 export { app };

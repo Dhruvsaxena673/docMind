@@ -1,8 +1,12 @@
 export const DB_NAME = "docmind";
-
 export const MAX_PDF_SIZE_MB = 10;
 export const CHUNK_SIZE = 800;
 export const CHUNK_OVERLAP = 150;
+export const EMBEDDING_DIMENSIONS = 768;
+export const EMBED_BATCH_SIZE = 50;
+export const TOP_K = 5;
+export const MIN_SIMILARITY = 0.5;
+export const MAX_QUESTION_LENGTH = 500;
 
 export const DOCUMENT_STATUSES = [
   "uploaded",
