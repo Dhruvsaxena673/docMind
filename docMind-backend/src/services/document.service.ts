@@ -1,10 +1,10 @@
 import fs from "fs";
 import pdfParse from "pdf-parse";
-import { DocumentModel } from "../models/document.model";
+import { Document } from "../models/document.model";
 import { Chunk } from "../models/chunk.model";
 import { chunkPages } from "./chunking.service";
 import { embedTexts } from "./embedding.service";
-
+import { MAX_PDF_PAGES } from "../constants.js";
 interface PdfPageData {
   getTextContent: () => Promise<{ items: { str: string }[] }>;
 }
@@ -30,9 +30,16 @@ export const processDocument = async (
   filePath: string
 ): Promise<void> => {
   try {
-    await DocumentModel.findByIdAndUpdate(documentId, { status: "processing" });
+    await Document.findByIdAndUpdate(documentId, { status: "processing" });
 
     const pages = await extractPages(filePath);
+
+    if (pages.length > MAX_PDF_PAGES) {
+      throw new Error(
+        `PDF has ${pages.length} pages. The maximum is ${MAX_PDF_PAGES}.`
+      );
+    }
+
     const chunks = chunkPages(pages);
 
     if (chunks.length === 0) {
@@ -46,7 +53,7 @@ export const processDocument = async (
       "RETRIEVAL_DOCUMENT"
     );
 
-    const document = await DocumentModel.findById(documentId);
+    const document = await Document.findById(documentId);
     if (!document) return;
 
     await Chunk.insertMany(
@@ -58,13 +65,13 @@ export const processDocument = async (
       }))
     );
 
-    await DocumentModel.findByIdAndUpdate(documentId, {
+    await Document.findByIdAndUpdate(documentId, {
       status: "ready",
       pageCount: pages.length,
       chunkCount: chunks.length,
     });
   } catch (error) {
-    await DocumentModel.findByIdAndUpdate(documentId, {
+    await Document.findByIdAndUpdate(documentId, {
       status: "failed",
       errorMessage:
         error instanceof Error ? error.message : "Processing failed",

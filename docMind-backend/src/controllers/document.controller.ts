@@ -4,8 +4,10 @@ import { ApiError } from "../utils/ApiError.js";
 import { Document } from "../models/document.model.js";
 import { Chunk } from "../models/chunk.model.js";
 import { ApiResponse } from "../utils/ApiResponse.js";
-import { fstat } from "node:fs";
+import { promises as fs } from "node:fs";
 import { Message } from "../models/message.model.js";
+import { MAX_DOCUMENTS_PER_USER } from "../constants.js";
+import { processDocument } from "../services/document.service.js";
 
 const uploadDocument = asyncHandler(async (req, res) => {
   const file = req.file;
@@ -13,15 +15,25 @@ const uploadDocument = asyncHandler(async (req, res) => {
     throw new ApiError(400, "PDF file is required (form-data key: file)");
   }
 
-  let document;
+    let document;
   try {
-    document = await DocumentModel.create({
+    const documentCount = await Document.countDocuments({
+      owner: req.user?._id,
+    });
+    if (documentCount >= MAX_DOCUMENTS_PER_USER) {
+      throw new ApiError(
+        403,
+        `Document limit reached (${MAX_DOCUMENTS_PER_USER}). Delete one to upload more.`
+      );
+    }
+
+    document = await Document.create({
       owner: req.user?._id,
       originalName: file.originalname,
       fileSize: file.size,
     });
   } catch (error) {
-    await fs.promises.unlink(file.path).catch(() => {});
+    await fs.unlink(file.path).catch(() => {});
     throw error;
   }
 
