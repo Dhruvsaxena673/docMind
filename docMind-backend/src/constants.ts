@@ -7,6 +7,9 @@ export const EMBED_BATCH_SIZE = 50;
 export const TOP_K = 5;
 export const MIN_SIMILARITY = 0.5;
 export const MAX_QUESTION_LENGTH = 500;
+export const MAX_DOCUMENTS_PER_USER = 10;
+export const MAX_PDF_PAGES = 100;
+export const CHAT_HISTORY_LIMIT = 100;
 
 export const DOCUMENT_STATUSES = [
   "uploaded",

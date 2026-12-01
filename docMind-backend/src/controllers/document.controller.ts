@@ -5,6 +5,7 @@ import { Document } from "../models/document.model.js";
 import { Chunk } from "../models/chunk.model.js";
 import { ApiResponse } from "../utils/ApiResponse.js";
 import { fstat } from "node:fs";
+import { Message } from "../models/message.model.js";
 
 const uploadDocument = asyncHandler(async (req, res) => {
   const file = req.file;
@@ -77,8 +78,9 @@ const deleteDocument = asyncHandler(async (req, res) => {
   }
 
   await Chunk.deleteMany({ document: document._id });
+  await Message.deleteMany({ document: document._id });
   await document.deleteOne();
-
+  
   return res
     .status(200)
     .json(new ApiResponse(200, {}, "Document deleted successfully"));
