@@ -1,8 +1,9 @@
 import fs from "fs";
 import pdfParse from "pdf-parse";
-import { Document } from "../models/document.model.js";
-import { Chunk } from "../models/chunk.model.js";
-import { chunkPages } from "./chunking.service.js";
+import { DocumentModel } from "../models/document.model";
+import { Chunk } from "../models/chunk.model";
+import { chunkPages } from "./chunking.service";
+import { embedTexts } from "./embedding.service";
 
 interface PdfPageData {
   getTextContent: () => Promise<{ items: { str: string }[] }>;
@@ -24,24 +25,12 @@ const extractPages = async (filePath: string): Promise<string[]> => {
   return pages;
 };
 
-    // 1. Find document belonging to this user
-
-    // 2. Update status to processing
-
-    // 3. Extract text from PDF
-
-    // 4. Generate chunks
-
-    // 5. Save chunks in MongoDB
-
-    // 6. Update status to ready
-
 export const processDocument = async (
   documentId: string,
   filePath: string
 ): Promise<void> => {
   try {
-    await Document.findByIdAndUpdate(documentId, { status: "processing" });
+    await DocumentModel.findByIdAndUpdate(documentId, { status: "processing" });
 
     const pages = await extractPages(filePath);
     const chunks = chunkPages(pages);
@@ -52,25 +41,30 @@ export const processDocument = async (
       );
     }
 
-    const document = await Document.findById(documentId);
+    const vectors = await embedTexts(
+      chunks.map((chunk) => chunk.text),
+      "RETRIEVAL_DOCUMENT"
+    );
+
+    const document = await DocumentModel.findById(documentId);
     if (!document) return;
 
     await Chunk.insertMany(
-      chunks.map((chunk) => ({
+      chunks.map((chunk, i) => ({
         ...chunk,
+        embedding: vectors[i],
         document: document._id,
         owner: document.owner,
       }))
     );
 
-    await Document.findByIdAndUpdate(documentId, {
+    await DocumentModel.findByIdAndUpdate(documentId, {
       status: "ready",
       pageCount: pages.length,
       chunkCount: chunks.length,
     });
   } catch (error) {
-    // Update document status to failed
-    await Document.findByIdAndUpdate(documentId, {
+    await DocumentModel.findByIdAndUpdate(documentId, {
       status: "failed",
       errorMessage:
         error instanceof Error ? error.message : "Processing failed",
