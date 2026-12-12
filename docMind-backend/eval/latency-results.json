@@ -1,0 +1,127 @@
+{
+  "apiUrl": "https://askdocmind.vercel.app",
+  "coldStartMs": 576,
+  "delayMs": 7000,
+  "samples": [
+    {
+      "question": "What is Riverton's estimated population?",
+      "ms": 1008,
+      "status": 200,
+      "answerable": false
+    },
+    {
+      "question": "What daytime temperature is used as the heat-plan trigger?",
+      "ms": 4715,
+      "status": 200,
+      "answerable": true
+    },
+    {
+      "question": "How many public cooling locations are designated in the plan?",
+      "ms": 4529,
+      "status": 200,
+      "answerable": true
+    },
+    {
+      "question": "What is the listed visitor capacity of Eastbank Community Hall?",
+      "ms": 1070,
+      "status": 200,
+      "answerable": false
+    },
+    {
+      "question": "During a Level 2 alert, what hours are cooling locations scheduled to be open?",
+      "ms": 5123,
+      "status": 200,
+      "answerable": true
+    },
+    {
+      "question": "How much funding has been set aside in the three-year planning envelope?",
+      "ms": 4668,
+      "status": 200,
+      "answerable": true
+    },
+    {
+      "question": "Who has the authority to activate the citywide operational response?",
+      "ms": 4188,
+      "status": 200,
+      "answerable": true
+    },
+    {
+      "question": "What information do cooling-site leads have to include in their twice-daily updates?",
+      "ms": 4666,
+      "status": 200,
+      "answerable": true
+    },
+    {
+      "question": "How does the city move from a weather forecast to an activated public response?",
+      "ms": 4291,
+      "status": 200,
+      "answerable": true
+    },
+    {
+      "question": "What safeguards are described for volunteers who encounter a resident with a possible medical emergency?",
+      "ms": 4828,
+      "status": 200,
+      "answerable": true
+    },
+    {
+      "question": "What is the boiling point of water at sea level in degrees Celsius?",
+      "ms": 1142,
+      "status": 200,
+      "answerable": false
+    },
+    {
+      "question": "Which planet is known as the Red Planet?",
+      "ms": 1048,
+      "status": 200,
+      "answerable": false
+    },
+    {
+      "question": "What is the largest ocean on Earth?",
+      "ms": 1166,
+      "status": 200,
+      "answerable": false
+    },
+    {
+      "question": "Who painted the Mona Lisa?",
+      "ms": 1011,
+      "status": 200,
+      "answerable": false
+    },
+    {
+      "question": "What is the square root of 144?",
+      "ms": 1139,
+      "status": 200,
+      "answerable": false
+    },
+    {
+      "question": "What is the total combined visitor capacity of all six cooling locations?",
+      "ms": 4522,
+      "status": 200,
+      "answerable": false
+    },
+    {
+      "question": "Which commercial software platform sends Riverton's opt-in text alerts?",
+      "ms": 1137,
+      "status": 200,
+      "answerable": false
+    },
+    {
+      "question": "How many heat-related hospital admissions will the plan prevent each summer?",
+      "ms": 5150,
+      "status": 200,
+      "answerable": false
+    },
+    {
+      "question": "What exact model of backup cooling equipment is installed at each site?",
+      "ms": 4875,
+      "status": 200,
+      "answerable": true
+    },
+    {
+      "question": "How many residents are on the Neighbourhood Support Network's high-priority welfare-check list?",
+      "ms": 5005,
+      "status": 200,
+      "answerable": false
+    }
+  ]
+}

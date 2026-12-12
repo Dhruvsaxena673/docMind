@@ -57,19 +57,21 @@ Frozen configuration: chunk size 800, overlap 150, `TOP_K` 6, `MIN_SIMILARITY` 0
 ### Limits of these results
 
 - 20 questions per PDF is a small sample, so I report fractions and not precise percentages.
-- The held-out result comes from one run and the model uses a non-zero temperature, so answers can vary between runs.
+- The held-out result comes from one run and the model uses a non-zero temperature, so answers can vary between runs. A later run of the same 20 questions on the live site answered one near-miss question (backup cooling equipment) that was refused in the eval run. So abstention on this PDF was 10/10 in the eval run and about 9/10 in the second pass. The answer text was not saved in that run, so its content was not checked.
 - I did not retune after seeing PDF 2. A fixed global threshold is a known weakness, and per-document calibration or hybrid retrieval is the next thing to test, on a new held-out PDF.
 
 ## Deployed latency
 
-Measured with `npm run latency` against the live site. Fill in after running.
+Measured with `npm run latency` against the live site (through the Vercel proxy, from my laptop), using the 20 PDF 2 questions with 7 seconds between requests. Only the time of each question request is counted.
 
 | Metric | Result |
 |---|---|
-| Samples | _n_ |
-| Median | _ms_ |
-| P95 | _ms_ |
-| Cold start (first request after idle) | _ms_ |
+| All 20 questions | median 4.5 s, P95 5.1 s |
+| Questions that reached the model (12) | median 4.7 s, P95 5.2 s |
+| Questions rejected before the model (8, low similarity) | median 1.1 s |
+| First request after idle (cold start, free tier) | about 18 s |
+
+With 20 samples, P95 is close to the maximum. Local numbers (median 4.4 s on the same PDF) and deployed numbers are close, which suggests most time is spent in the embedding and Gemini calls and not in hosting.
 
 ## Run locally
 
