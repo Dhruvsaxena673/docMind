@@ -65,21 +65,28 @@ export function UploadBox({ onUploaded }: UploadBoxProps) {
         }}
         onDragLeave={() => setIsDragging(false)}
         onDrop={handleDrop}
-        className={`flex w-full flex-col items-center justify-center gap-1 rounded-2xl border-2 border-dashed px-4 py-8 text-center transition disabled:cursor-not-allowed ${
+        className={`flex w-full flex-col items-center justify-center gap-3 rounded-3xl border-2 border-dashed px-4 py-10 text-center transition disabled:cursor-not-allowed ${
           isDragging
-            ? "border-indigo-500 bg-indigo-50"
-            : "border-slate-300 bg-white hover:border-indigo-400"
+            ? "border-orange-500 bg-orange-50"
+            : "border-orange-300 bg-white/80 hover:border-orange-500 hover:bg-orange-50/70"
         }`}
       >
         {isUploading ? (
           <>
-            <Spinner className="h-6 w-6" />
-            <span className="text-sm text-slate-600">Uploading...</span>
+            <Spinner className="h-8 w-8" />
+            <span className="text-sm font-medium text-ink-soft">Uploading your PDF...</span>
           </>
         ) : (
           <>
-            <span className="font-medium">Click to upload or drag a PDF here</span>
-            <span className="text-xs text-slate-500">
+            <span className="flex h-14 w-14 items-center justify-center rounded-2xl bg-orange-500 text-ink shadow-[0_12px_24px_-12px_rgb(234_88_12/0.8)]">
+              <svg viewBox="0 0 24 24" className="h-7 w-7" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+                <path d="M12 16V5" />
+                <path d="m7 9 5-5 5 5" />
+                <path d="M5 19h14" />
+              </svg>
+            </span>
+            <span className="font-display text-lg font-bold">Drop a PDF here, or click to browse</span>
+            <span className="text-sm text-ink-soft">
               PDFs with selectable text, up to {MAX_PDF_SIZE_MB} MB
             </span>
           </>
@@ -87,7 +94,7 @@ export function UploadBox({ onUploaded }: UploadBoxProps) {
       </button>
 
       {error && (
-        <p className="mt-2 rounded-lg bg-red-50 px-3 py-2 text-sm text-red-700" role="alert">
+        <p className="mt-3 rounded-xl border border-red-200 bg-red-50 px-4 py-3 text-sm text-red-800" role="alert">
           {error}
         </p>
       )}

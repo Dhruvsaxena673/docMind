@@ -11,7 +11,7 @@ export function WakeUpNotice() {
   if (!visible) return null;
 
   return (
-    <p className="mt-3 max-w-xs text-center text-sm text-slate-500">
+    <p className="mt-4 max-w-xs text-center text-sm text-ink-soft">
       Waking up the server. It sleeps when idle on free hosting, so the first load
       can take up to a minute.
     </p>

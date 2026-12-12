@@ -15,10 +15,9 @@ export default function App() {
       </Route>
 
       <Route element={<ProtectedRoute />}>
-        <Route path="/dashboard" element=        {<DashboardPage />} />
+        <Route path="/dashboard" element={<DashboardPage />} />
         <Route path="/documents/:documentId" element={<DocumentPage />} />
       </Route>
-      
       <Route path="*" element={<Navigate to="/dashboard" replace />} />
     </Routes>
   );

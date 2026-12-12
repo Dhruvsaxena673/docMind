@@ -17,7 +17,7 @@ export function AnswerText({
   const parts = text.split(SPLIT_PATTERN);
 
   return (
-    <p className="whitespace-pre-wrap text-sm leading-relaxed">
+    <p className="whitespace-pre-wrap text-[15px] leading-7">
       {parts.map((part, index) => {
         if (!CITATION_PATTERN.test(part)) {
           return <span key={index}>{part}</span>;
@@ -34,10 +34,10 @@ export function AnswerText({
                   type="button"
                   onClick={() => onCitationClick(n)}
                   aria-label={`Show source ${n}`}
-                  className={`mx-0.5 rounded px-1.5 text-xs font-semibold transition ${
+                  className={`mx-0.5 inline-flex min-w-5 items-center justify-center rounded-md px-1.5 align-baseline text-xs font-bold transition ${
                     activeCitation === n
-                      ? "bg-indigo-600 text-white"
-                      : "bg-indigo-100 text-indigo-700 hover:bg-indigo-200"
+                      ? "bg-orange-500 text-ink"
+                      : "bg-orange-100 text-orange-800 hover:bg-orange-200"
                   }`}
                 >
                   {n}

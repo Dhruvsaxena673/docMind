@@ -28,10 +28,14 @@ export function ChatInput({ disabled, isSending, onSend }: ChatInputProps) {
   };
 
   return (
-    <div className="border-t border-slate-200 bg-white px-4 pt-3 pb-[max(0.75rem,env(safe-area-inset-bottom))]">
+    <div className="border-t border-line bg-cream/90 px-4 pt-3 pb-[max(0.75rem,env(safe-area-inset-bottom))] backdrop-blur">
       <div className="mx-auto flex max-w-3xl items-end gap-2">
         <div className="flex-1">
+          <label htmlFor="question" className="sr-only">
+            Your question
+          </label>
           <textarea
+            id="question"
             value={value}
             onChange={(e) => setValue(e.target.value)}
             onKeyDown={handleKeyDown}
@@ -41,15 +45,20 @@ export function ChatInput({ disabled, isSending, onSend }: ChatInputProps) {
             placeholder={
               disabled ? "Waiting for the document..." : "Ask a question about this document"
             }
-            className="w-full resize-none rounded-xl border border-slate-300 px-3 py-2 text-sm outline-none focus:border-indigo-500 focus:ring-2 focus:ring-indigo-200 disabled:bg-slate-100"
+            className="w-full resize-none rounded-2xl border border-line bg-white px-4 py-3 text-[15px] text-ink shadow-sm outline-none transition placeholder:text-ink-soft/60 focus:border-orange-500 focus:ring-4 focus:ring-orange-100 disabled:bg-stone-100"
           />
           {value.length > 400 && (
-            <p className="text-right text-xs text-slate-500">
+            <p className="text-right text-xs text-ink-soft">
               {value.length}/{MAX_QUESTION_LENGTH}
             </p>
           )}
         </div>
-        <Button onClick={() => void submit()} isLoading={isSending} disabled={disabled || !value.trim()}>
+        <Button
+          onClick={() => void submit()}
+          isLoading={isSending}
+          disabled={disabled || !value.trim()}
+          className="mb-0.5 h-12 px-6"
+        >
           Ask
         </Button>
       </div>

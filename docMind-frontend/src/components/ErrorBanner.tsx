@@ -8,12 +8,12 @@ interface ErrorBannerProps {
 export function ErrorBanner({ message, onRetry }: ErrorBannerProps) {
   return (
     <div
-      className="flex items-center justify-between gap-3 rounded-lg bg-red-50 px-3 py-2 text-sm text-red-700"
+      className="flex items-center justify-between gap-3 rounded-xl border border-red-200 bg-red-50 px-4 py-3 text-sm text-red-800"
       role="alert"
     >
       <span>{message}</span>
       {onRetry && (
-        <Button variant="ghost" onClick={onRetry} className="shrink-0 text-red-700">
+        <Button variant="danger" onClick={onRetry} className="shrink-0 py-1.5">
           Retry
         </Button>
       )}

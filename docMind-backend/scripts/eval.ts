@@ -4,10 +4,10 @@ import "dotenv/config";
 import fs from "fs";
 import path from "path";
 import mongoose from "mongoose";
-import { DB_NAME } from "../src/constants";
-import { Document } from "../src/models/document.model";
-import { answerQuestion } from "../src/services/qa.service";
-import { retrieveRelevantChunks } from "../src/services/retrieval.service";
+import { DB_NAME } from "../src/constants.js";
+import { Document } from "../src/models/document.model.js";
+import { answerQuestion } from "../src/services/qa.service.js";
+import { retrieveRelevantChunks } from "../src/services/retrieval.service.js";
 
 interface EvalQuestion {
   question: string;

@@ -1,7 +1,10 @@
 import multer from "multer";
 import crypto from "crypto";
+import fs from "fs";
 import { ApiError } from "../utils/ApiError.js";
 import { MAX_PDF_SIZE_MB } from "../constants.js";
+
+fs.mkdirSync("./public/temp", { recursive: true });
 
 const storage = multer.diskStorage({
   destination: (_req, _file, cb) => {
