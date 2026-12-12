@@ -1,0 +1,116 @@
+[
+  {
+    "question": "What is Riverton's estimated population?",
+    "answerable": true,
+    "expectedPages": [1],
+    "expectedEvidence": ["148,000"],
+    "expectedKeywords": ["148,000"]
+  },
+  {
+    "question": "What daytime temperature is used as the heat-plan trigger?",
+    "answerable": true,
+    "expectedPages": [1],
+    "expectedEvidence": ["38 degrees Celsius or higher"],
+    "expectedKeywords": ["38"]
+  },
+  {
+    "question": "How many public cooling locations are designated in the plan?",
+    "answerable": true,
+    "expectedPages": [2],
+    "expectedEvidence": ["designates six public cooling locations"],
+    "expectedKeywords": ["six"]
+  },
+  {
+    "question": "What is the listed visitor capacity of Eastbank Community Hall?",
+    "answerable": true,
+    "expectedPages": [2],
+    "expectedEvidence": ["maximum occupancy of 120"],
+    "expectedKeywords": ["120"]
+  },
+  {
+    "question": "During a Level 2 alert, what hours are cooling locations scheduled to be open?",
+    "answerable": true,
+    "expectedPages": [2],
+    "expectedEvidence": ["10:00 a.m. to 8:00 p.m."],
+    "expectedKeywords": ["10:00 a.m.", "8:00 p.m."]
+  },
+  {
+    "question": "How much funding has been set aside in the three-year planning envelope?",
+    "answerable": true,
+    "expectedPages": [4],
+    "expectedEvidence": ["920,000 credits"],
+    "expectedKeywords": ["920,000"]
+  },
+  {
+    "question": "Who has the authority to activate the citywide operational response?",
+    "answerable": true,
+    "expectedPages": [1, 4],
+    "expectedEvidence": ["Municipal Emergency Coordinator"],
+    "expectedKeywords": ["Emergency Coordinator"]
+  },
+  {
+    "question": "What information do cooling-site leads have to include in their twice-daily updates?",
+    "answerable": true,
+    "expectedPages": [4],
+    "expectedEvidence": ["approximate visitor count", "staffing status"],
+    "expectedKeywords": ["visitor count", "staffing"]
+  },
+  {
+    "question": "How does the city move from a weather forecast to an activated public response?",
+    "answerable": true,
+    "expectedPages": [4],
+    "expectedEvidence": [
+      "Public Health Director reviews the forecast",
+      "Municipal Emergency Coordinator decides",
+      "Communications Office then issues"
+    ],
+    "expectedKeywords": ["Public Health Director", "Emergency Coordinator", "Communications Office"]
+  },
+  {
+    "question": "What safeguards are described for volunteers who encounter a resident with a possible medical emergency?",
+    "answerable": true,
+    "expectedPages": [3],
+    "expectedEvidence": ["urgent medical concerns"],
+    "expectedKeywords": ["emergency services"]
+  },
+  {
+    "question": "What is the boiling point of water at sea level in degrees Celsius?",
+    "answerable": false
+  },
+  {
+    "question": "Which planet is known as the Red Planet?",
+    "answerable": false
+  },
+  {
+    "question": "What is the largest ocean on Earth?",
+    "answerable": false
+  },
+  {
+    "question": "Who painted the Mona Lisa?",
+    "answerable": false
+  },
+  {
+    "question": "What is the square root of 144?",
+    "answerable": false
+  },
+  {
+    "question": "What is the total combined visitor capacity of all six cooling locations?",
+    "answerable": false
+  },
+  {
+    "question": "Which commercial software platform sends Riverton's opt-in text alerts?",
+    "answerable": false
+  },
+  {
+    "question": "How many heat-related hospital admissions will the plan prevent each summer?",
+    "answerable": false
+  },
+  {
+    "question": "What exact model of backup cooling equipment is installed at each site?",
+    "answerable": false
+  },
+  {
+    "question": "How many residents are on the Neighbourhood Support Network's high-priority welfare-check list?",
+    "answerable": false
+  }
+]

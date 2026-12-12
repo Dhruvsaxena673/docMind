@@ -1,11 +1,11 @@
 import { isValidObjectId } from "mongoose";
-import { asyncHandler } from "../utils/asyncHandler";
-import { ApiError } from "../utils/ApiError";
-import { ApiResponse } from "../utils/ApiResponse";
-import { Document } from "../models/document.model";
-import { Message } from "../models/message.model";
-import { answerQuestion } from "../services/qa.service";
-import { MAX_QUESTION_LENGTH, CHAT_HISTORY_LIMIT } from "../constants";
+import { asyncHandler } from "../utils/asyncHandler.js";
+import { ApiError } from "../utils/ApiError.js";
+import { ApiResponse } from "../utils/ApiResponse.js";
+import { Document } from "../models/document.model.js";
+import { Message } from "../models/message.model.js";
+import { answerQuestion } from "../services/qa.service.js";
+import { MAX_QUESTION_LENGTH, CHAT_HISTORY_LIMIT } from "../constants.js";
 
 const getOwnedDocument = async (documentId: string, ownerId: string) => {
   if (!isValidObjectId(documentId)) {

@@ -42,4 +42,4 @@ const chunkSchema=new mongoose.Schema(
     },
   },{timestamps:true});
 
-export const Chunk=mongoose.model<IChunk>("Chumk",chunkSchema);
+export const Chunk=mongoose.model<IChunk>("Chunk",chunkSchema);

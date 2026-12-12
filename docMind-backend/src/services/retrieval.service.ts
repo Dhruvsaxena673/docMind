@@ -1,6 +1,6 @@
-import { Chunk } from "../models/chunk.model";
-import { embedQuery } from "./embedding.service";
-import { TOP_K } from "../constants";
+import { Chunk } from "../models/chunk.model.js";
+import { embedQuery } from "./embedding.service.js";
+import { TOP_K } from "../constants.js";
 
 export interface RetrievedChunk {
   text: string;
@@ -35,13 +35,25 @@ export const retrieveRelevantChunks = async (
     .select("+embedding")
     .lean();
 
-  return chunks
+    const scored = chunks
     .map((chunk) => ({
       text: chunk.text,
       pageNumber: chunk.pageNumber,
       chunkIndex: chunk.chunkIndex,
       score: cosineSimilarity(queryVector, chunk.embedding),
     }))
-    .sort((a, b) => b.score - a.score)
-    .slice(0, TOP_K);
+    .sort((a, b) => b.score - a.score);
+
+  const ranked = scored.slice(0, TOP_K);
+
+  if (process.env.DEBUG_RETRIEVAL === "true") {
+    console.log("\n[DEBUG] Question:", question);
+    scored.forEach((c, i) => {
+      console.log(
+        `[DEBUG] rank=${i + 1} chunk=${c.chunkIndex} page=${c.pageNumber} score=${c.score.toFixed(3)}`
+      );
+    });
+  }
+
+  return ranked;
 };

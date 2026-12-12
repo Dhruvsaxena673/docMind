@@ -6,7 +6,8 @@
   "scripts": {
     "dev": "tsx watch src/index.ts",
     "build": "tsc",
-    "start": "node dist/index.js"
+    "start": "node dist/index.js",
+    "eval": "tsx scripts/eval.ts"
   },
   "keywords": [],
   "type": "module",
@@ -35,5 +36,8 @@
     "@types/pdf-parse": "^1.1.5",
     "tsx": "^4.23.15",
     "typescript": "^7.0.2"
+  },
+  "engines": {
+  "node": ">=20"
   }
 }

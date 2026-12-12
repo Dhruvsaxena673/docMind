@@ -1,0 +1,182 @@
+[
+  {
+    "question": "What is Riverton's estimated population?",
+    "answerable": true,
+    "ms": 1203,
+    "systemAnswerable": false,
+    "bestScore": 0.624,
+    "retrievalHit": true,
+    "keywordsOk": false,
+    "pass": false
+  },
+  {
+    "question": "What daytime temperature is used as the heat-plan trigger?",
+    "answerable": true,
+    "ms": 5144,
+    "systemAnswerable": true,
+    "bestScore": 0.819,
+    "retrievalHit": true,
+    "keywordsOk": true,
+    "pass": true
+  },
+  {
+    "question": "How many public cooling locations are designated in the plan?",
+    "answerable": true,
+    "ms": 5425,
+    "systemAnswerable": true,
+    "bestScore": 0.768,
+    "retrievalHit": true,
+    "keywordsOk": true,
+    "pass": true
+  },
+  {
+    "question": "What is the listed visitor capacity of Eastbank Community Hall?",
+    "answerable": true,
+    "ms": 1177,
+    "systemAnswerable": false,
+    "bestScore": 0.613,
+    "retrievalHit": true,
+    "keywordsOk": false,
+    "pass": false
+  },
+  {
+    "question": "During a Level 2 alert, what hours are cooling locations scheduled to be open?",
+    "answerable": true,
+    "ms": 4475,
+    "systemAnswerable": true,
+    "bestScore": 0.743,
+    "retrievalHit": true,
+    "keywordsOk": true,
+    "pass": true
+  },
+  {
+    "question": "How much funding has been set aside in the three-year planning envelope?",
+    "answerable": true,
+    "ms": 4130,
+    "systemAnswerable": true,
+    "bestScore": 0.698,
+    "retrievalHit": true,
+    "keywordsOk": true,
+    "pass": true
+  },
+  {
+    "question": "Who has the authority to activate the citywide operational response?",
+    "answerable": true,
+    "ms": 4713,
+    "systemAnswerable": true,
+    "bestScore": 0.688,
+    "retrievalHit": true,
+    "keywordsOk": true,
+    "pass": true
+  },
+  {
+    "question": "What information do cooling-site leads have to include in their twice-daily updates?",
+    "answerable": true,
+    "ms": 4323,
+    "systemAnswerable": true,
+    "bestScore": 0.713,
+    "retrievalHit": true,
+    "keywordsOk": true,
+    "pass": true
+  },
+  {
+    "question": "How does the city move from a weather forecast to an activated public response?",
+    "answerable": true,
+    "ms": 5043,
+    "systemAnswerable": true,
+    "bestScore": 0.754,
+    "retrievalHit": true,
+    "keywordsOk": false,
+    "pass": false
+  },
+  {
+    "question": "What safeguards are described for volunteers who encounter a resident with a possible medical emergency?",
+    "answerable": true,
+    "ms": 4596,
+    "systemAnswerable": true,
+    "bestScore": 0.672,
+    "retrievalHit": true,
+    "keywordsOk": true,
+    "pass": true
+  },
+  {
+    "question": "What is the boiling point of water at sea level in degrees Celsius?",
+    "answerable": false,
+    "ms": 594,
+    "systemAnswerable": false,
+    "bestScore": 0.576,
+    "pass": true
+  },
+  {
+    "question": "Which planet is known as the Red Planet?",
+    "answerable": false,
+    "ms": 889,
+    "systemAnswerable": false,
+    "bestScore": 0.5,
+    "pass": true
+  },
+  {
+    "question": "What is the largest ocean on Earth?",
+    "answerable": false,
+    "ms": 1055,
+    "systemAnswerable": false,
+    "bestScore": 0.463,
+    "pass": true
+  },
+  {
+    "question": "Who painted the Mona Lisa?",
+    "answerable": false,
+    "ms": 907,
+    "systemAnswerable": false,
+    "bestScore": 0.464,
+    "pass": true
+  },
+  {
+    "question": "What is the square root of 144?",
+    "answerable": false,
+    "ms": 856,
+    "systemAnswerable": false,
+    "bestScore": 0.497,
+    "pass": true
+  },
+  {
+    "question": "What is the total combined visitor capacity of all six cooling locations?",
+    "answerable": false,
+    "ms": 5125,
+    "systemAnswerable": false,
+    "bestScore": 0.739,
+    "pass": true
+  },
+  {
+    "question": "Which commercial software platform sends Riverton's opt-in text alerts?",
+    "answerable": false,
+    "ms": 1198,
+    "systemAnswerable": false,
+    "bestScore": 0.618,
+    "pass": true
+  },
+  {
+    "question": "How many heat-related hospital admissions will the plan prevent each summer?",
+    "answerable": false,
+    "ms": 4392,
+    "systemAnswerable": false,
+    "bestScore": 0.791,
+    "pass": true
+  },
+  {
+    "question": "What exact model of backup cooling equipment is installed at each site?",
+    "answerable": false,
+    "ms": 4928,
+    "systemAnswerable": false,
+    "bestScore": 0.689,
+    "pass": true
+  },
+  {
+    "question": "How many residents are on the Neighbourhood Support Network's high-priority welfare-check list?",
+    "answerable": false,
+    "ms": 4659,
+    "systemAnswerable": false,
+    "bestScore": 0.662,
+    "pass": true
+  }
+]

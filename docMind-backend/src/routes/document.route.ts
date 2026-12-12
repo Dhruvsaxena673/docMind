@@ -11,7 +11,7 @@ router.use(verifyJWT);
 router
   .route("/")
   .get(getMyDocuments)
-  .post(upload.single("file"), uploadDocument);
+  .post(uploadLimiter,upload.single("file"), uploadDocument);
 
 router
   .route("/:documentId")
@@ -20,7 +20,7 @@ router
 
 router
   .route("/:documentId/ask")
-  .post(askQuestion);
+  .post(askLimiter,askQuestion);
 
 router
   .route("/:documentId/messages")

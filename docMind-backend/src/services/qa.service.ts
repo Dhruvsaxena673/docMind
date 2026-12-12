@@ -1,6 +1,6 @@
-import { retrieveRelevantChunks, RetrievedChunk } from "./retrieval.service";
-import { generateAnswer, NOT_FOUND_TOKEN } from "./generation.service";
-import { MIN_SIMILARITY } from "../constants";
+import { retrieveRelevantChunks, RetrievedChunk } from "./retrieval.service.js";
+import { generateAnswer, NOT_FOUND_TOKEN } from "./generation.service.js";
+import { MIN_SIMILARITY } from "../constants.js";
 
 export const NOT_FOUND_MESSAGE =
   "I couldn't find the answer to this in the document.";
@@ -64,7 +64,15 @@ export const answerQuestion = async (
     };
   }
 
+  if (process.env.DEBUG_RETRIEVAL === "true") {
+    console.log(`[DEBUG] chunks sent to Gemini: ${relevant.length}`);
+    relevant.forEach((c) => console.log(`[DEBUG]   sent: chunk=${c.chunkIndex} score=${c.score.toFixed(3)}`));
+  }
+
   const answer = await generateAnswer(question, relevant);
+  if (process.env.DEBUG_RETRIEVAL === "true") {
+    console.log("[DEBUG] Gemini raw answer:", answer);
+  }
   if (answer.startsWith(NOT_FOUND_TOKEN)) return notFound;
 
   return {

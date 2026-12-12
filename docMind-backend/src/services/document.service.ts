@@ -1,9 +1,9 @@
 import fs from "fs";
-import pdfParse from "pdf-parse";
-import { Document } from "../models/document.model";
-import { Chunk } from "../models/chunk.model";
-import { chunkPages } from "./chunking.service";
-import { embedTexts } from "./embedding.service";
+import pdfParse from "pdf-parse/lib/pdf-parse.js";
+import { Document } from "../models/document.model.js";
+import { Chunk } from "../models/chunk.model.js";
+import { chunkPages } from "./chunking.service.js";
+import { embedTexts } from "./embedding.service.js";
 import { MAX_PDF_PAGES } from "../constants.js";
 interface PdfPageData {
   getTextContent: () => Promise<{ items: { str: string }[] }>;

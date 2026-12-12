@@ -1,17 +1,13 @@
 import { Navigate, Outlet, useLocation } from "react-router";
 import { useAuth } from "../hooks/useAuth";
-import { Spinner } from "../components/ui/Spinner";
+import { FullPageLoader } from "../components/FullPageLoader";
 
 export function ProtectedRoute() {
   const { user, isLoading } = useAuth();
   const location = useLocation();
 
-  if (isLoading) {
-    return (
-      <div className="flex min-h-screen items-center justify-center">
-        <Spinner className="h-8 w-8" />
-      </div>
-    );
+    if (isLoading) {
+    return <FullPageLoader />;
   }
 
   if (!user) {

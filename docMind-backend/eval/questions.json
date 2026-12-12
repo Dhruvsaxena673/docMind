@@ -1,0 +1,72 @@
+[
+  {
+    "question": "How much grid electricity did Northbridge use in 2025?",
+    "answerable": true,
+    "expectedPages": [1],
+    "expectedEvidence": ["2.40 gigawatt-hours"],
+    "expectedKeywords": ["2.40"]
+  },
+  {
+    "question": "Which campus building used the largest share of electricity?",
+    "answerable": true,
+    "expectedPages": [1],
+    "expectedEvidence": ["central library, which accounted for 19%"],
+    "expectedKeywords": ["library"]
+  },
+  {
+    "question": "How much electricity did the rooftop solar system generate during the year?",
+    "answerable": true,
+    "expectedPages": [1],
+    "expectedEvidence": ["generated 310 megawatt-hours"],
+    "expectedKeywords": ["310"]
+  },
+  {
+    "question": "What was the campus's total municipal water use in 2025?",
+    "answerable": true,
+    "expectedPages": [2],
+    "expectedEvidence": ["41.8 megalitres"],
+    "expectedKeywords": ["41.8"]
+  },
+  {
+    "question": "How many tonnes of waste were recycled or composted?",
+    "answerable": true,
+    "expectedPages": [2],
+    "expectedEvidence": ["103 tonnes were sent for recycling or composting"],
+    "expectedKeywords": ["103"]
+  },
+  {
+    "question": "What percentage of survey respondents mainly used a bus or shared shuttle?",
+    "answerable": true,
+    "expectedPages": [2],
+    "expectedEvidence": ["42% reported using a bus or shared shuttle"],
+    "expectedKeywords": ["42%"]
+  },
+  {
+    "question": "What are the three sustainability targets set for the end of 2027?",
+    "answerable": true,
+    "expectedPages": [3],
+    "expectedEvidence": ["further 6%", "water use by 5%", "to 45%"],
+    "expectedKeywords": ["6%", "5%", "45%"]
+  },
+  {
+    "question": "How is responsibility for tracking electricity, water, and waste divided between campus teams?",
+    "answerable": true,
+    "expectedPages": [3],
+    "expectedEvidence": ["Energy Manager", "Facilities Water Officer", "Waste Coordinator"],
+    "expectedKeywords": ["Energy Manager", "Facilities Water Officer", "Waste Coordinator"]
+  },
+  {
+    "question": "Why should the commuting survey results not be treated as a complete picture of the whole campus?",
+    "answerable": true,
+    "expectedPages": [2],
+    "expectedEvidence": ["voluntary survey"],
+    "expectedKeywords": ["voluntary"]
+  },
+  {
+    "question": "How does the report distinguish approved sustainability funding from money actually spent?",
+    "answerable": true,
+    "expectedPages": [3],
+    "expectedEvidence": ["approved allocation, not a statement of final expenditure"],
+    "expectedKeywords": ["approved allocation"]
+  }
+]

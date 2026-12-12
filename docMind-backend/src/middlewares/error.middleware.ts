@@ -1,7 +1,7 @@
 import { Request, Response, NextFunction } from "express";
 import multer from "multer";
-import { ApiError } from "../utils/ApiError";
-import { MAX_PDF_SIZE_MB } from "../constants";
+import { ApiError } from "../utils/ApiError.js";
+import { MAX_PDF_SIZE_MB } from "../constants.js";
 
 const errorHandler = (
   err: Error,

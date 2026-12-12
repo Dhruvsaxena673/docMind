@@ -1,5 +1,5 @@
 import { getGeminiClient } from "./gemini.client";
-import { EMBEDDING_DIMENSIONS, EMBED_BATCH_SIZE } from "../constants";
+import { EMBEDDING_DIMENSIONS, EMBED_BATCH_SIZE } from "../constants.js";
 
 type EmbedTask = "RETRIEVAL_DOCUMENT" | "RETRIEVAL_QUERY";
 

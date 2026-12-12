@@ -1,5 +1,5 @@
 import { GoogleGenAI } from "@google/genai";
-import { ApiError } from "../utils/ApiError";
+import { ApiError } from "../utils/ApiError.js";
 
 let client: GoogleGenAI | null = null;
 

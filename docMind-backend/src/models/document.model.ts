@@ -1,5 +1,5 @@
 import mongoose from "mongoose";
-import { DOCUMENT_STATUSES } from "../constants";
+import { DOCUMENT_STATUSES } from "../constants.js";
 
 export interface IDocument extends mongoose.Document {
   owner: mongoose.Types.ObjectId;
