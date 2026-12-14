@@ -80,7 +80,7 @@ Requirements: Node 20 or newer, a MongoDB Atlas database, and a Gemini API key.
 ```bash
 # backend
 cd backend
-cp .env.example .env        # then fill in your own values
+cp .env.sample .env        # then fill in your own values
 npm install
 npm run dev                 # http://localhost:8000
 
